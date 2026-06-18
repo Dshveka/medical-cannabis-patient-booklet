@@ -1,0 +1,1112 @@
+<!doctype html>
+<html lang="he" dir="rtl" class="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ספר הידע למטופל | קנאביס רפואי ו-PTSD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['David Libre', 'David', 'Noto Serif Hebrew', 'Georgia', 'serif'],
+            mono: ['Courier New', 'David', 'monospace']
+          },
+          colors: {
+            olive: {
+              50: '#f4f4eb',
+              100: '#e6e5d1',
+              200: '#cfcda7',
+              300: '#aaa878',
+              400: '#85875b',
+              500: '#68704a',
+              600: '#4e5839',
+              700: '#3c452f',
+              800: '#2f3728',
+              900: '#242b22'
+            },
+            sand: {
+              50: '#faf6ed',
+              100: '#efe4cf',
+              200: '#ddc9a6',
+              300: '#c7aa79',
+              400: '#ad8d58',
+              500: '#8f7145'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080807;
+      --paper: #151512;
+      --surface: #1d1c18;
+      --surface-2: #26241f;
+      --text: #f4efe3;
+      --muted: #c8bda8;
+      --faint: #948a79;
+      --accent: #fff8e8;
+      --accent-2: #d9ccb3;
+      --line: rgba(244, 239, 227, .16);
+      --heavy-line: rgba(244, 239, 227, .7);
+      --shadow: 0 18px 0 rgba(0, 0, 0, .14), 0 32px 70px rgba(0, 0, 0, .34);
+    }
+
+    html:not(.dark) {
+      color-scheme: light;
+      --bg: #ded6c6;
+      --paper: #fffaf0;
+      --surface: #fffdf8;
+      --surface-2: #efe6d6;
+      --text: #11100d;
+      --muted: #473f34;
+      --faint: #786d5d;
+      --accent: #11110f;
+      --accent-2: #37332c;
+      --line: rgba(21, 21, 20, .18);
+      --heavy-line: rgba(21, 21, 20, .72);
+      --shadow: 0 18px 0 rgba(66, 54, 39, .06), 0 32px 70px rgba(43, 38, 30, .16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "David Libre", David, "Noto Serif Hebrew", Georgia, serif;
+      font-size: 18px;
+      line-height: 1.8;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: .22;
+      background-image:
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px);
+      background-size: 38px 38px, 38px 38px;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    html:not(.dark) body::before {
+      opacity: .35;
+      background-image:
+        linear-gradient(90deg, rgba(50,45,35,.045) 1px, transparent 1px),
+        linear-gradient(rgba(50,45,35,.035) 1px, transparent 1px);
+      mix-blend-mode: multiply;
+    }
+
+    .app-shell {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 1024px) {
+      .app-shell {
+        padding-bottom: 2rem;
+      }
+    }
+
+    .surface {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 1px !important;
+      position: relative;
+    }
+
+    .surface::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      width: .45rem;
+      background: repeating-linear-gradient(
+        180deg,
+        var(--heavy-line) 0 .9rem,
+        transparent .9rem 1.25rem
+      );
+      opacity: .55;
+    }
+
+    .soft-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1px !important;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 3%, transparent);
+    }
+
+    .chapter {
+      scroll-margin-top: 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chapter:not(#home)::before {
+      content: "";
+      display: block;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--heavy-line) 0 2.1rem, transparent 2.1rem 2.55rem);
+      margin: -1.25rem -1.25rem 1.35rem;
+    }
+
+    @media (min-width: 640px) {
+      .chapter:not(#home)::before {
+        margin: -2rem -2rem 1.7rem;
+      }
+    }
+
+    .nav-btn.active,
+    .toc-link.active {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    .toc-link {
+      color: var(--text);
+      border-radius: 2px !important;
+    }
+
+    .panic-btn {
+      background: var(--text);
+      color: var(--bg);
+      border: 2px solid var(--bg);
+      border-radius: 999px !important;
+      box-shadow: 0 10px 0 rgba(0, 0, 0, .18), 0 18px 32px rgba(0, 0, 0, .28);
+    }
+
+    .breath-orb {
+      width: min(58vw, 15rem);
+      aspect-ratio: 1;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 2px solid var(--heavy-line);
+      box-shadow: 0 0 0 1.2rem color-mix(in srgb, var(--text) 7%, transparent);
+      transform: scale(.78);
+      transition-property: transform, box-shadow;
+      transition-timing-function: ease-in-out;
+    }
+
+    .breath-orb.inhale {
+      transform: scale(1);
+      box-shadow: 0 0 0 2.8rem color-mix(in srgb, var(--text) 9%, transparent);
+    }
+
+    .breath-orb.exhale {
+      transform: scale(.72);
+      box-shadow: 0 0 0 .75rem color-mix(in srgb, var(--text) 5%, transparent);
+    }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease;
+    }
+
+    .accordion-panel.open {
+      max-height: 46rem;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid var(--accent-2);
+      outline-offset: 3px;
+    }
+
+    input, select, textarea {
+      color: var(--text);
+      background: var(--paper);
+      border-radius: 2px !important;
+    }
+
+    html:not(.dark) input,
+    html:not(.dark) select,
+    html:not(.dark) textarea {
+      color: #283022;
+      background: #fffdf8;
+    }
+
+    h1, h2, h3, h4 {
+      letter-spacing: 0;
+      line-height: 1.12;
+      font-weight: 700;
+    }
+
+    p, li {
+      max-width: 72ch;
+    }
+
+    strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .type-label {
+      font-family: "Courier New", monospace;
+      letter-spacing: .04em;
+      color: var(--faint);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .reader-note {
+      border-inline-start: 5px double var(--heavy-line);
+      background: color-mix(in srgb, var(--surface-2) 72%, transparent);
+      box-shadow: inset 0 1px 0 var(--line), inset 0 -1px 0 var(--line);
+    }
+
+    .chapter-body {
+      display: grid;
+      gap: 1rem;
+      font-size: 1.08rem;
+    }
+
+    .chapter-body p {
+      margin: 0;
+    }
+
+    .chapter-headline {
+      border-bottom: 2px solid var(--heavy-line);
+      padding-bottom: 1.15rem;
+      position: relative;
+    }
+
+    .chapter-headline::after {
+      content: "§";
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: -.85rem;
+      padding-inline: .45rem;
+      background: var(--paper);
+      color: var(--faint);
+      font-size: 1.25rem;
+    }
+
+    .chapter-number {
+      font-family: "Courier New", monospace;
+      border: 2px solid var(--heavy-line);
+      background: transparent !important;
+      color: var(--text) !important;
+      border-radius: 50% !important;
+      transform: rotate(-3deg);
+    }
+
+    .primary-action {
+      background: var(--text) !important;
+      color: var(--bg) !important;
+      border-radius: 999px !important;
+      box-shadow: 0 5px 0 color-mix(in srgb, var(--text) 16%, transparent);
+    }
+
+    .quiet-action,
+    button,
+    input,
+    select,
+    textarea {
+      border-radius: 1px !important;
+    }
+
+    .stamp {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--heavy-line);
+      padding: .15rem .55rem;
+      transform: rotate(-1.6deg);
+      font-family: "Courier New", monospace;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .lede {
+      font-size: clamp(2.8rem, 12vw, 7rem);
+      line-height: .92;
+      max-width: 10ch;
+      letter-spacing: 0;
+    }
+
+    .ink-rule {
+      height: 1px;
+      background: var(--heavy-line);
+      position: relative;
+    }
+
+    .ink-rule::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 12%;
+      top: -2px;
+      width: 7rem;
+      height: 5px;
+      background: var(--text);
+      opacity: .75;
+    }
+
+    .chapter .space-y-4.text-lg {
+      display: grid;
+      gap: 1.05rem;
+      font-size: 1.08rem;
+    }
+
+    .chapter .space-y-4.text-lg p {
+      margin: 0;
+    }
+
+    .reading-map {
+      border-block: 1px solid var(--heavy-line);
+      display: grid;
+      gap: 0;
+    }
+
+    .reading-map > div {
+      padding: 1rem 0;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .reading-map > div:last-child {
+      border-block-end: 0;
+    }
+
+    @media (min-width: 768px) {
+      .reading-map {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .reading-map > div {
+        padding: 1rem;
+        border-block-end: 0;
+        border-inline-start: 1px solid var(--line);
+      }
+
+      .reading-map > div:first-child {
+        border-inline-start: 0;
+      }
+    }
+
+    .section-label {
+      font-family: "Courier New", monospace;
+      color: var(--faint);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <a href="#home" class="focus-ring sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[60] focus:border focus:px-4 focus:py-2" style="background: var(--paper); color: var(--text); border-color: var(--heavy-line);">דלג לתוכן</a>
+  <div class="app-shell min-h-screen">
+    <header class="sticky top-0 z-40 border-b backdrop-blur-xl" style="background: color-mix(in srgb, var(--bg) 88%, transparent); border-color: var(--line);">
+      <div class="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 lg:px-6">
+        <button id="openToc" class="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-lg border lg:hidden" style="border-color: var(--line);" aria-label="פתיחת תוכן עניינים">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+        <div class="min-w-0 flex-1">
+          <p class="text-sm font-semibold" style="color: var(--muted);">מדריך מעשי למטופלי קנאביס רפואי</p>
+          <h1 class="truncate text-xl font-extrabold leading-tight sm:text-2xl">ספר הידע למטופל</h1>
+        </div>
+        <button id="themeToggle" class="focus-ring inline-flex h-11 items-center gap-2 rounded-lg border px-3 font-semibold" style="border-color: var(--line);" aria-label="החלפת מצב תצוגה">
+          <i data-lucide="moon" class="h-5 w-5"></i>
+          <span class="hidden sm:inline">תצוגה</span>
+        </button>
+      </div>
+    </header>
+
+    <button id="panicButton" class="panic-btn focus-ring fixed bottom-24 left-4 z-50 flex items-center gap-2 px-5 py-3 text-base font-extrabold lg:bottom-6" aria-label="מעבר מיידי לעזרה ראשונה">
+      <i data-lucide="life-buoy" class="h-5 w-5"></i>
+      עזרה ראשונה
+    </button>
+
+    <div id="tocBackdrop" class="fixed inset-0 z-40 hidden bg-black/45 lg:hidden"></div>
+    <aside id="tocDrawer" class="fixed bottom-0 right-0 top-0 z-50 w-[88vw] max-w-sm translate-x-full border-l p-4 transition-transform lg:hidden" style="background: var(--bg); border-color: var(--line);" aria-label="תוכן עניינים">
+      <div class="mb-4 flex items-center justify-between">
+        <h2 class="text-xl font-bold">תוכן עניינים</h2>
+        <button id="closeToc" class="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-lg border" style="border-color: var(--line);" aria-label="סגירת תוכן עניינים">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+      <nav id="mobileToc" class="grid gap-2"></nav>
+    </aside>
+
+    <div class="mx-auto grid max-w-7xl gap-6 px-4 py-5 lg:grid-cols-[18rem_minmax(0,1fr)] lg:px-6">
+      <aside class="sticky top-24 hidden h-[calc(100vh-7rem)] overflow-auto lg:block">
+        <div class="surface rounded-xl p-4">
+          <h2 class="mb-3 text-lg font-bold">ניווט מהיר</h2>
+          <nav id="desktopToc" class="grid gap-2"></nav>
+        </div>
+      </aside>
+
+      <main class="min-w-0 space-y-6">
+        <section id="home" class="chapter surface overflow-hidden rounded-xl">
+          <div class="p-5 sm:p-8 lg:p-10">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="stamp">נכתב למטופל, לא למערכת</span>
+              <span class="type-label">PTSD / קנאביס רפואי / מדריך עבודה</span>
+            </div>
+            <div class="mt-7 grid gap-6 lg:grid-cols-[minmax(0,.78fr)_minmax(18rem,.42fr)] lg:items-end">
+              <div>
+                <p class="section-label">פתיחה</p>
+                <h2 class="lede mt-3 font-extrabold">ספר הידע למטופל</h2>
+              </div>
+              <p class="border-t pt-4 text-xl leading-relaxed lg:border-t-0 lg:border-r lg:pr-6 lg:pt-0" style="color: var(--muted); border-color: var(--heavy-line);">
+                מדריך קצר, מעשי ולא מתנשא לקנאביס רפואי עבור מתמודדים עם פוסט-טראומה. לא מסמך של מוסד, אלא כלי קריאה אישי: להבין מה קורה בגוף, מה חשוב לבדוק, ומתי לעצור.
+              </p>
+            </div>
+            <div class="ink-rule mt-8" aria-hidden="true"></div>
+
+            <div class="reading-map mt-8">
+              <div>
+                <p class="section-label">אם אתם מוצפים עכשיו</p>
+                <h3 class="mt-1 text-xl font-extrabold">עברו ישר לעזרה ראשונה</h3>
+                <p style="color: var(--muted);">נשימה מוארכת, קרקוע, מים וסוכר, ותזכורת שהתחושה יורדת.</p>
+              </div>
+              <div>
+                <p class="section-label">אם אתם לומדים טיפול</p>
+                <h3 class="mt-1 text-xl font-extrabold">קראו לפי הסדר</h3>
+                <p style="color: var(--muted);">צמח, מערכת הגוף, חומרים פעילים, דרכי צריכה ואז ביורוקרטיה.</p>
+              </div>
+              <div>
+                <p class="section-label">אם אתם כבר מטופלים</p>
+                <h3 class="mt-1 text-xl font-extrabold">תעדו דפוסים</h3>
+                <p style="color: var(--muted);">היומן עוזר לזהות מה עובד, מה מציף, ומה כדאי לשאול את הרופא.</p>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <button data-target="intro" class="jump primary-action focus-ring rounded-lg px-5 py-3 font-bold">להתחיל לקרוא</button>
+              <button data-target="firstAid" class="jump quiet-action focus-ring rounded-lg border px-5 py-3 font-bold" style="border-color: var(--heavy-line);">אני צריך עזרה עכשיו</button>
+              <button data-target="journal" class="jump quiet-action focus-ring rounded-lg border px-5 py-3 font-bold" style="border-color: var(--line);">דף מעקב אישי</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="intro" class="chapter surface rounded-xl p-5 sm:p-8">
+          <div class="mb-5 flex items-start gap-3">
+            <i data-lucide="book-open-check" class="mt-1 h-7 w-7" style="color: var(--accent);"></i>
+            <div>
+              <p class="font-bold" style="color: var(--accent);">הקדמה</p>
+              <h2 class="text-2xl font-extrabold sm:text-3xl">ידע הוא כלי עבודה</h2>
+            </div>
+          </div>
+          <div class="space-y-4 text-lg">
+            <p>קנאביס הוא צמח, כמו כל צמח אחר. כבר לפני אלפי שנים האדם התחיל לפתח איתו מערכת יחסים ולהשתמש בו למגוון רחב של מטרות: טקסטיל, בנייה, רפואה, פנאי ועוד. לאורך ההיסטוריה תרבויות רבות הכירו את הצמח, חקרו אותו ועשו בו שימוש כחלק מהחיים היומיומיים.</p>
+            <p>במהלך המאה האחרונה מעמדו של הקנאביס השתנה בצורה דרמטית. מצמח שהיה חלק מתרבויות במשך אלפי שנים, הוא הפך במדינות רבות לסמל של עבריינות וסכנה. במשך שנים רבות התפתח סביבו שיח שהתבסס לא פעם על פחד, סטיגמות ודעות קדומות, יותר מאשר על מחקר מדעי מעמיק.</p>
+            <p>המצב שנוצר מורכב. מצד אחד, יותר ויותר אנשים, ובמיוחד לוחמים והלומי קרב, מדווחים שהקנאביס עוזר להם להתמודד עם פוסט-טראומה, חרדה, סיוטי לילה, כאב והפרעות שינה. מצד שני, עדיין קיים חוסר ידע משמעותי בנושא אצל מטופלים, אנשי מקצוע ולעיתים גם בתוך תעשיית הקנאביס עצמה.</p>
+            <p>קנאביס הוא לא קסם. כמו כל טיפול אחר, אפשר להשתמש בו בצורה נכונה ואפשר להשתמש בו בצורה פחות נכונה. יש מטופלים שמוצאים בו כלי משמעותי לשיפור איכות החיים, ויש כאלה שמשתמשים בו באופן שלא משרת אותם או אף מגביר את תחושת הסטרס.</p>
+            <p>המטרה של המדריך הזה אינה לשכנע שקנאביס הוא טוב או רע. המטרה היא לתת ידע וכלים יישומיים. ככל שתבינו טוב יותר את הצמח ואת הדרך שבה הוא עובד, כך תוכלו לקבל החלטות טובות יותר עבור עצמכם, לנהל את הטיפול בצורה בטוחה ולהפיק ממנו את המיטב.</p>
+          </div>
+          <div class="reader-note mt-6 p-4">
+            <p class="font-bold">הערה רפואית</p>
+            <p style="color: var(--muted);">מדריך זה אינו מהווה ייעוץ רפואי ואינו מחליף התייעצות עם רופא או איש מקצוע מוסמך. מומלץ לא להסתמך על מקור ידע אחד, אלא להמשיך ללמוד, לתעד ולהתייעץ.</p>
+          </div>
+        </section>
+
+        <section id="chapter1" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="1" title="מה זה בכלל קנאביס?"></chapter-heading>
+          <div class="space-y-4 text-lg">
+            <p>לפני שקנאביס הוא תרופה, סם, רפואי, אינדיקה או סאטיבה, הוא קודם כל צמח.</p>
+            <p>קנאביס הוא לא חומר אחד, וזו אחת הטעויות הנפוצות ביותר. כשאומרים קנאביס, אנשים חושבים מיד על THC, אבל THC הוא רק חלק אחד מתוך השלם. בצמח יש מאות רכיבים, והחשובים שבהם לטיפול נקראים קנבינואידים וטרפנים.</p>
+            <p>הטיפול בקנאביס הוא אישי לחלוטין. יש מה שמתאים לך כרגע, במצב הנוכחי שלך, בגוף שלך וביום שלך. מטופל עם פוסט-טראומה שצריך להרגיע עוררות יתר במהלך היום, ומטופל אונקולוגי שצריך לעורר תיאבון, יכולים לקבל שניהם קנאביס רפואי, אך להזדקק למוצרים שונים לחלוטין, לדרכי צריכה שונות ולמינונים שונים.</p>
+          </div>
+          <at-a-glance>
+            <li>הצמח הוא מערכת של רכיבים, לא רק THC.</li>
+            <li>תגובה אישית חשובה יותר מהכותרת שעל האריזה.</li>
+            <li>המטרה הטיפולית היא התאמה עדינה למצב, לזמן ולגוף.</li>
+          </at-a-glance>
+        </section>
+
+        <section id="chapter2" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="2" title="המערכת האנדוקנבינואידית"></chapter-heading>
+          <div class="space-y-4 text-lg">
+            <p>הקנאביס לא משפיע על הגוף במקרה. הוא עובד כי בגוף קיימת מערכת טבעית קבועה שיודעת לתקשר עם החומרים שנמצאים בצמח. למערכת הזאת קוראים המערכת האנדוקנבינואידית.</p>
+            <p><strong>אנדו</strong> פירושו פנימי, מתוך הגוף. <strong>קנבינואידית</strong> פירושו מערכת שנקראת על שם צמח הקנאביס, מכיוון שדרך המחקר עליו גילו את קיומה בגוף האדם.</p>
+            <p>זוהי מערכת טבעית שתפקידה המרכזי הוא לשמור על איזון פנימי, או הומאוסטזיס. היא מעורבת בוויסות כאב, שינה, תיאבון, מצב רוח, זיכרון, דלקתיות והתגובה של הגוף לסטרס ולחץ.</p>
+            <p>אפשר לחשוב עליה כמו עמדת כיוון עדינה. היא לא כפתור שמכבה או מדליק חרדה, אלא מנגנון שמנסה לכוון את עוצמת התגובה של הגוף. לכן קנאביס משפיע במקביל על הגוף, התודעה, המתח והשינה. הוא לא משתלט מבחוץ, אלא מדבר עם הגוף בשפה שלו.</p>
+          </div>
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <info-card icon="radio-receiver" title="קולטנים">תחנות קליטה הפזורות בגוף ומקבלות אותות.</info-card>
+            <info-card icon="sparkles" title="אנדוקנבינואידים">חומרים דמויי קנאביס שהגוף מייצר בעצמו, כמו אננדמיד ו-2-AG.</info-card>
+            <info-card icon="scissors" title="אנזימים">חומרים שמפרקים את הרכיבים לאחר שסיימו את פעולתם.</info-card>
+          </div>
+          <div class="mt-5 grid gap-4 sm:grid-cols-2">
+            <div class="soft-panel rounded-xl p-4">
+              <h3 class="text-xl font-bold">קולטני CB1</h3>
+              <p>נמצאים בעיקר במוח ובמערכת העצבים המרכזית. הם קשורים לאזורים שאחראים על פחד, זיכרון ותגובת הילחם או ברח, ולכן רלוונטיים לוויסות חרדה, שינה, כאב והשפעה פסיכואקטיבית.</p>
+            </div>
+            <div class="soft-panel rounded-xl p-4">
+              <h3 class="text-xl font-bold">קולטני CB2</h3>
+              <p>נמצאים בעיקר במערכת החיסון וברקמות הגוף. הם קשורים יותר לתהליכי דלקת, כאב פיזי ותגובה חיסונית.</p>
+            </div>
+          </div>
+          <at-a-glance>
+            <li>במקום לשאול רק כמה THC יש, כדאי לשאול מה רוצים לווסת כרגע.</li>
+            <li>עוררות יתר, פלאשבק, כיווץ גופני, סיוטים וניתוק עשויים לדרוש גישות שונות.</li>
+            <li>השאיפה היא לא להציף את המערכת, אלא לעזור לה לחזור לאיזון.</li>
+          </at-a-glance>
+        </section>
+
+        <section id="chapter3" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="3" title="קנבינואידים וטרפנים"></chapter-heading>
+          <div class="space-y-4 text-lg">
+            <p>בתוך צמח הקנאביס ישנם חומרים רבים שפועלים יחד. שני הסוגים המרכזיים הם קנבינואידים וטרפנים.</p>
+            <p><strong>THC</strong> הוא הרכיב האחראי על ההשפעה הפסיכואקטיבית. יש לו תפקיד רפואי משמעותי בהפחתת כאב, מניעת סיוטי לילה, הרגעת מתח, עידוד שינה ותיאבון. עם זאת, במינון גבוה מדי, בטיפול לא נכון או בזמן לא מתאים, הוא עלול להציף, להלחיץ, להגביר חרדה או ליצור תחושת חוסר שליטה.</p>
+            <p><strong>CBD</strong> הוא רכיב שאינו פסיכואקטיבי. אפשר לחשוב עליו כבלם זעזועים: הוא מסייע בהרגעה, נוגד דלקת ומאזן חלק מההשפעות של THC. זנים עם אחוז CBD משמעותי יכולים להפחית את הסיכון לחוויה לא נעימה אצל מי שרגישים להשפעה הפסיכואקטיבית.</p>
+            <p><strong>מיתוס חשוב:</strong> אחוז THC גבוה יותר אינו אומר שהמוצר טוב יותר, חזק יותר או רפואי יותר. עבור PTSD, מוצר מאוזן או מתון יכול לפעמים להיות מדויק, נעים וטיפולי יותר ממוצר חזק מאוד.</p>
+            <p>טרפנים מקנים לקנאביס את הריח והטעם שלו, כמו לימוני, אדמתי, אורני או פרחוני. הם קיימים גם בצמחים אחרים כמו לבנדר, פלפל שחור ולימון, ומשפיעים על אופי החוויה הטיפולית בשילוב עם הקנבינואידים. השילוב הזה מכונה אפקט הפמליה.</p>
+          </div>
+          <div class="mt-6">
+            <div class="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="סינון טרפנים">
+              <button class="terpene-filter focus-ring border px-4 py-2 font-bold active" data-filter="all" style="border-color: var(--line);">הכל</button>
+              <button class="terpene-filter focus-ring border px-4 py-2 font-bold" data-filter="calm" style="border-color: var(--line);">מרגיע</button>
+              <button class="terpene-filter focus-ring border px-4 py-2 font-bold" data-filter="ground" style="border-color: var(--line);">מקרקע</button>
+              <button class="terpene-filter focus-ring border px-4 py-2 font-bold" data-filter="day" style="border-color: var(--line);">יום</button>
+            </div>
+            <div id="terpeneGrid" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"></div>
+          </div>
+          <div class="reader-note mt-5 p-4">
+            <h3 class="text-xl font-bold">על אינדיקה וסאטיבה</h3>
+            <p style="color: var(--muted);">החלוקה המסורתית לאינדיקה מרגיע וסאטיבה מעורר היא שטחית. רוב הזנים כיום הם הכלאות. עדיף לבחור לפי פרופיל חומרים וטרפנים ולפי התגובה האישית של הגוף, ולא רק לפי הכותרת על השקית.</p>
+          </div>
+        </section>
+
+        <section id="chapter4" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="4" title="דרכי צריכה והשפעתן"></chapter-heading>
+          <p class="text-lg">אותו זן קנאביס בדיוק ישפיע אחרת לגמרי בהתאם לדרך שבה הוא נכנס אל הגוף. דרך הצריכה קובעת כמה מהר תגיע ההשפעה, כמה זמן היא תישאר וכמה עומס ייווצר על המערכות שלכם.</p>
+          <div class="mt-6 grid gap-4">
+            <method-card icon="wind" title="שאיפה: עישון ואידוי" timing="השפעה תוך דקות">
+              החומרים נכנסים דרך הריאות ישירות למחזור הדם. זה יכול לעזור בזמן התקף חרדה, פלאשבק או עוררות יתר קיצונית, אך עישון כרוך בשריפה שמגרה את הריאות והגרון. אידוי מחמם את הפרח לטמפרטורה מדויקת, ללא אש, ושומר יותר על טרפנים עדינים.
+            </method-card>
+            <method-card icon="droplets" title="שמן תת-לשוני" timing="15 דקות עד שעה וחצי">
+              השמן מיועד לטפטוף מתחת ללשון וספיגה דרך ריריות הפה. יש להחזיק אותו מתחת ללשון כדקה לפני הבליעה. הוא מתאים כשכבת בסיס יציבה וממושכת, אך דורש סבלנות לפני שמחליטים להוסיף מנה.
+            </method-card>
+            <method-card icon="cookie" title="מוצרים אכילים" timing="לעיתים שעה עד שעתיים">
+              החומר עובר דרך מערכת העיכול והכבד. ההשפעה מגיעה באיחור אך עשויה להיות ארוכה ועמוקה. הסכנה המרכזית היא לקחת מנה נוספת כי נדמה שהחומר לא עובד, ואז לחוות הצפה כשהכל מתחיל להשפיע יחד.
+            </method-card>
+          </div>
+          <div class="reader-note mt-5 p-4">
+            <h3 class="text-xl font-bold">דגש על טבק</h3>
+            <p>ניקוטין הוא חומר ממריץ וממכר. ערבוב טבק משנה את האפקט המרגיע של הקנאביס, עלול להגביר דופק וחרדה, ויוצר תלות מוגברת בג'וינט. מומלץ מאוד להימנע מערבוב טבק.</p>
+          </div>
+        </section>
+
+        <section id="chapter5" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="5" title="ביורוקרטיה ומשרד הביטחון"></chapter-heading>
+          <div class="grid gap-4 lg:grid-cols-2">
+            <div class="soft-panel rounded-xl p-4">
+              <h3 class="text-xl font-bold">ניהול רישיון ומרשמים</h3>
+              <ul class="mt-3 list-inside list-disc space-y-2">
+                <li>הרישיון או מערך המרשמים ניתן בדרך כלל לתקופה של שנה, עם חלוקה למרשמים חודשיים.</li>
+                <li>כדאי להתחיל חידוש כחודשיים עד שלושה מראש כדי למנוע חוסר או עיכוב ביורוקרטי.</li>
+                <li>שינוי כמות חודשית או מעבר בין קטגוריות THC דורש אישור רופא, ולעיתים המתנה בין שינוי לשינוי.</li>
+                <li>ניתן למשוך את המרשם הבא בבית המרקחת החל מחמישה ימים לפני תום המרשם הנוכחי.</li>
+              </ul>
+            </div>
+            <div class="soft-panel rounded-xl p-4">
+              <h3 class="text-xl font-bold">קטגוריות וכמויות</h3>
+              <p class="mt-3">המוצרים מחולקים לפי קטגוריות קבועות של משרד הבריאות, למשל T10/C10 או T20/C4. לרוב מתחילים בקטגוריות מתונות או מאוזנות.</p>
+              <p class="mt-3">כל מוצר, שקית תפרחת או שמן, מגיע בדרך כלל ביחידות של 10 גרם. רישיון התחלתי הוא לרוב 20 גרם, כלומר שני מוצרים לבחירה בחודש.</p>
+            </div>
+          </div>
+          <div class="mt-4 soft-panel rounded-xl p-4">
+            <h3 class="text-xl font-bold">התנהלות פיננסית למטופלי משרד הביטחון</h3>
+            <p>למוכרי משרד הביטחון ואגף השיקום מומלץ לשקול כרטיס אשראי ייעודי לרכישות הקנאביס הרפואי בבית המרקחת. כך ניתן לרכוש טיפול בזמן, בלי תלות מיידית באישור ההחזרים, ולרכז קבלות וחשבוניות בצורה מסודרת להגשה חודשית לאגף השיקום.</p>
+          </div>
+          <at-a-glance>
+            <li>תכננו יום ולילה: מוצר מאוזן או עדין ליום, ומוצר מרפה יותר ללילה אם זה מתאים לכם רפואית.</li>
+            <li>בדקו מלאים, ביקורות, פרופיל טרפנים וגנטיקה לפני רכישה.</li>
+            <li>לאחר פתיחת השקית, צנצנת זכוכית אטומה יכולה לשמור על טריות. הדביקו עליה את מדבקת המקור הרפואית.</li>
+          </at-a-glance>
+        </section>
+
+        <section id="firstAid" class="chapter surface rounded-xl p-5 sm:p-8">
+          <div class="chapter-headline mb-6 flex items-start gap-4">
+            <span class="chapter-number grid h-12 w-12 shrink-0 place-items-center text-xl font-extrabold">6</span>
+            <div>
+              <p class="type-label">פרק 6 / לקרוא בזמן הצפה</p>
+              <h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">עזרה ראשונה: כשיש יותר מדי</h2>
+            </div>
+          </div>
+          <div class="reader-note p-5">
+            <h3 class="text-2xl font-extrabold">קודם כל: זה עובר.</h3>
+            <p class="mt-2 text-lg">כאשר המערכת מקבלת כמות גבוהה מדי של THC, יכולה להתרחש הצפה של מערכת העצבים: דופק מהיר, זיעה קרה, סחרחורת, פחד ותחושת חרדה עמוקה שמשהו אינו בסדר. קנאביס אינו יכול לגרום למנת יתר מסכנת חיים, אך החוויה יכולה להיות מפחידה. הגוף מעבד את החומר, והתחושה תרד.</p>
+          </div>
+
+          <div class="mt-6 grid gap-6 xl:grid-cols-[.9fr_1.1fr]">
+            <div class="soft-panel rounded-xl p-5">
+              <h3 class="mb-4 text-2xl font-bold">נשימה מוארכת</h3>
+              <div class="grid place-items-center gap-4 text-center">
+                <div id="breathOrb" class="breath-orb exhale" aria-hidden="true"></div>
+                <div>
+                  <p id="breathPhase" class="text-2xl font-extrabold">מוכנים להתחיל</p>
+                  <p id="breathTimer" class="text-5xl font-extrabold leading-tight" style="color: var(--accent);">4</p>
+                  <p style="color: var(--muted);">שאיפה 4 שניות, נשיפה 6 שניות</p>
+                </div>
+                <button id="breathToggle" class="primary-action focus-ring rounded-lg px-5 py-3 font-extrabold">התחלת תרגול</button>
+              </div>
+            </div>
+            <div class="grid gap-4">
+              <aid-card icon="moon" title="הורידו גירויים">עברו לסביבה שקטה וחשוכה יותר, שבו או שכבו במקום נוח, והפחיתו רעש, מסכים ושיחות מלחיצות.</aid-card>
+              <aid-card icon="circle-dot" title="פלפל שחור לקרקוע">כתשו מעט גרגירי פלפל שחור והריחו בעדינות, בלי להסניף. הקריופילן והריח החריף יכולים לעזור להחזיר את התודעה לכאן ועכשיו.</aid-card>
+              <aid-card icon="glass-water" title="מים וסוכר">שתו כוס מים לאט, או קחו משהו מתוק כמו פרי, שוקולד או מיץ. זה יכול לתת תחושת יציבות גופנית.</aid-card>
+            </div>
+          </div>
+        </section>
+
+        <section id="chapter7" class="chapter surface rounded-xl p-5 sm:p-8">
+          <chapter-heading number="7" title="תסמונת CHS ותמרורי אזהרה"></chapter-heading>
+          <div class="space-y-4 text-lg">
+            <p>קנאביס ידוע כאמצעי יעיל להרגעת בחילות ועידוד תיאבון עבור רוב המטופלים. עם זאת, קיימת תופעה רפואית נדירה אך חשובה בשם CHS, או Cannabinoid Hyperemesis Syndrome: תסמונת כאבי בטן והקאות מקנאביס.</p>
+            <p>התופעה מתפתחת לרוב אצל אנשים המשתמשים בקנאביס בכמויות גבוהות מאוד ולאורך זמן ממושך. מסיבה שהמדע עדיין חוקר, המערכת האנדוקנבינואידית מגיעה למצב של רוויה או שיבוש, והצמח מתחיל לעשות את הפעולה ההפוכה: במקום להרגיע, הוא מייצר בחילות קשות, הקאות חוזרות וכאבי בטן חזקים.</p>
+            <p><strong>סימן זיהוי מובהק:</strong> מטופלים הסובלים מהתסמונת מגלים שלעיתים רק מקלחות או אמבטיות חמות מאוד מצליחות להרגיע את כאבי הבטן והבחילות לזמן קצר.</p>
+            <p><strong>מה עושים:</strong> הדרך היחידה לטפל ב-CHS ולדעת בוודאות שזה המצב היא הפסקה מלאה של השימוש בקנאביס ופנייה לרופא המטפל. בתוך מספר ימים עד שבועות מהפסקת הצריכה, הבטן בדרך כלל נרגעת וההקאות מפסיקות.</p>
+          </div>
+          <div class="reader-note mt-6 p-4">
+            <h3 class="text-xl font-bold">תמרור עצירה</h3>
+            <p>אם אתם חווים בחילות והקאות חריגות שלא היו בעבר, אל תנסו לטפל בהן באמצעות עוד קנאביס. עצרו ופנו להתייעצות רפואית.</p>
+          </div>
+          <at-a-glance>
+            <li>התחילו לאט ובמינון נמוך. תמיד קל להוסיף, אי אפשר לקחת חזרה.</li>
+            <li>הפרידו בין צרכי יום ולילה והתאימו מוצרים בזהירות.</li>
+            <li>הקשיבו לגוף ותעדו: קנאביס יכול להיות כלי עבודה, אבל הוא דורש מודעות ושימוש מבוקר.</li>
+          </at-a-glance>
+        </section>
+
+        <section id="journal" class="chapter surface rounded-xl p-5 sm:p-8">
+          <div class="mb-5 flex items-start gap-3">
+            <i data-lucide="notebook-pen" class="mt-1 h-7 w-7" style="color: var(--accent);"></i>
+            <div>
+              <p class="font-bold" style="color: var(--accent);">דף מעקב אישי</p>
+              <h2 class="text-2xl font-extrabold sm:text-3xl">יומן מינון, זן והשפעה</h2>
+            </div>
+          </div>
+          <form id="journalForm" class="grid gap-4 rounded-xl border p-4 sm:grid-cols-2 xl:grid-cols-4" style="border-color: var(--line);">
+            <label class="grid gap-2 font-bold">
+              שם הזן
+              <input id="strainName" class="focus-ring rounded-lg border px-3 py-3 font-medium" style="border-color: var(--line);" required autocomplete="off" placeholder="לדוגמה: T10/C10">
+            </label>
+            <label class="grid gap-2 font-bold">
+              שעה
+              <input id="intakeTime" type="time" class="focus-ring rounded-lg border px-3 py-3 font-medium" style="border-color: var(--line);" required>
+            </label>
+            <label class="grid gap-2 font-bold">
+              דרך צריכה
+              <select id="method" class="focus-ring rounded-lg border px-3 py-3 font-medium" style="border-color: var(--line);">
+                <option>עישון</option>
+                <option>אידוי</option>
+                <option>שמן</option>
+              </select>
+            </label>
+            <label class="grid gap-2 font-bold">
+              השפעה: <span id="effectValue">5</span>/10
+              <input id="effectScale" type="range" min="1" max="10" value="5" class="focus-ring">
+            </label>
+            <label class="grid gap-2 font-bold sm:col-span-2 xl:col-span-4">
+              הערה קצרה
+              <textarea id="journalNote" rows="3" class="focus-ring rounded-lg border px-3 py-3 font-medium" style="border-color: var(--line);" placeholder="שינה, חרדה, כאב, דופק, תיאבון או כל דבר שעוזר לזהות דפוס."></textarea>
+            </label>
+            <div class="flex flex-wrap gap-3 sm:col-span-2 xl:col-span-4">
+              <button class="primary-action focus-ring rounded-lg px-5 py-3 font-extrabold" type="submit">שמירת רשומה</button>
+              <button id="clearJournal" class="focus-ring rounded-lg border px-5 py-3 font-bold" style="border-color: var(--line);" type="button">מחיקת כל היומן</button>
+            </div>
+          </form>
+          <div class="mt-6">
+            <div class="mb-3 flex items-center justify-between gap-3">
+              <h3 class="text-xl font-bold">היסטוריה</h3>
+              <span id="journalCount" class="border px-3 py-1 text-sm font-bold" style="border-color: var(--heavy-line);">0 רשומות</span>
+            </div>
+            <div id="journalList" class="max-h-[32rem] space-y-3 overflow-auto pe-1"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="fixed inset-x-0 bottom-0 z-40 border-t px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl lg:hidden" style="background: color-mix(in srgb, var(--bg) 92%, transparent); border-color: var(--line);" aria-label="ניווט תחתון">
+      <div class="mx-auto grid max-w-lg grid-cols-4 gap-1">
+        <button data-target="home" class="nav-btn focus-ring active grid place-items-center rounded-lg border px-1 py-2 text-sm font-bold" style="border-color: transparent;">
+          <i data-lucide="home" class="h-5 w-5"></i><span>בית</span>
+        </button>
+        <button data-target="chapter1" class="nav-btn focus-ring grid place-items-center rounded-lg border px-1 py-2 text-sm font-bold" style="border-color: transparent;">
+          <i data-lucide="layers" class="h-5 w-5"></i><span>פרקים</span>
+        </button>
+        <button data-target="journal" class="nav-btn focus-ring grid place-items-center rounded-lg border px-1 py-2 text-sm font-bold" style="border-color: transparent;">
+          <i data-lucide="notebook-pen" class="h-5 w-5"></i><span>יומן</span>
+        </button>
+        <button data-target="firstAid" class="nav-btn focus-ring grid place-items-center rounded-lg border px-1 py-2 text-sm font-bold" style="border-color: transparent;">
+          <i data-lucide="life-buoy" class="h-5 w-5"></i><span>עזרה</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <template id="tocItemTemplate">
+    <button class="toc-link focus-ring w-full rounded-lg border px-3 py-2 text-right font-bold transition" style="border-color: var(--line);"></button>
+  </template>
+
+  <script>
+    customElements.define('chapter-heading', class extends HTMLElement {
+      connectedCallback() {
+        const number = this.getAttribute('number');
+        const title = this.getAttribute('title');
+        this.innerHTML = `
+          <div class="chapter-headline mb-6 flex items-start gap-4">
+            <span class="chapter-number grid h-12 w-12 shrink-0 place-items-center text-xl font-extrabold">${number}</span>
+            <div>
+              <p class="type-label">פרק ${number} / מה קוראים עכשיו</p>
+              <h2 class="mt-1 text-2xl font-extrabold sm:text-3xl">${title}</h2>
+            </div>
+          </div>`;
+      }
+    });
+
+    customElements.define('info-card', class extends HTMLElement {
+      connectedCallback() {
+        this.className = 'soft-panel rounded-xl p-4';
+        this.innerHTML = `
+          <p class="type-label mb-2">מושג</p>
+          <h3 class="text-xl font-bold">${this.getAttribute('title')}</h3>
+          <p>${this.innerHTML}</p>`;
+      }
+    });
+
+    customElements.define('method-card', class extends HTMLElement {
+      connectedCallback() {
+        const body = this.innerHTML;
+        this.className = 'soft-panel rounded-xl p-4';
+        this.innerHTML = `
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+            <span class="type-label shrink-0 pt-1">${this.getAttribute('timing')}</span>
+            <div class="min-w-0 flex-1">
+              <h3 class="text-xl font-bold">${this.getAttribute('title')}</h3>
+              <p class="mt-2">${body}</p>
+            </div>
+          </div>`;
+      }
+    });
+
+    customElements.define('aid-card', class extends HTMLElement {
+      connectedCallback() {
+        const body = this.innerHTML;
+        this.className = 'soft-panel rounded-xl p-4';
+        this.innerHTML = `
+          <div class="flex gap-3">
+            <span class="mt-2 h-2 w-2 shrink-0 rounded-full" style="background: var(--text);"></span>
+            <div>
+              <h3 class="text-xl font-bold">${this.getAttribute('title')}</h3>
+              <p>${body}</p>
+            </div>
+          </div>`;
+      }
+    });
+
+    customElements.define('at-a-glance', class extends HTMLElement {
+      connectedCallback() {
+        const items = this.innerHTML;
+        this.className = 'mt-6 block';
+        this.innerHTML = `
+          <div class="rounded-xl border" style="border-color: var(--line);">
+            <button class="accordion-toggle focus-ring flex w-full items-center justify-between gap-3 rounded-xl px-4 py-3 text-right text-lg font-extrabold" aria-expanded="false">
+              <span class="flex items-center gap-2"><span class="type-label">סיכום</span> במבט חטוף</span>
+              <i data-lucide="chevron-down" class="accordion-icon h-5 w-5 transition"></i>
+            </button>
+            <div class="accordion-panel px-4">
+              <ul class="list-inside list-disc space-y-2 pb-4" style="color: var(--muted);">${items}</ul>
+            </div>
+          </div>`;
+      }
+    });
+
+    const tocItems = [
+      ['home', 'בית'],
+      ['intro', 'הקדמה'],
+      ['chapter1', 'פרק 1: מה זה קנאביס'],
+      ['chapter2', 'פרק 2: המערכת האנדוקנבינואידית'],
+      ['chapter3', 'פרק 3: קנבינואידים וטרפנים'],
+      ['chapter4', 'פרק 4: דרכי צריכה'],
+      ['chapter5', 'פרק 5: ביורוקרטיה'],
+      ['firstAid', 'פרק 6: עזרה ראשונה'],
+      ['chapter7', 'פרק 7: CHS'],
+      ['journal', 'דף מעקב אישי']
+    ];
+
+    const terpenes = [
+      { name: 'מירסן', smell: 'אדמתי, עשבוני', effect: 'כבד, מרפה שרירים, עמוק ומעייף. מתאים מאוד ללילה ולשינה.', tags: ['calm'] },
+      { name: 'קריופילן', smell: 'פלפל שחור, חריף', effect: 'מקרקע, יציב, מוריד כאב ומתח גופני. מעולה למצבי הצפה וחרדה.', tags: ['ground', 'calm'] },
+      { name: 'לינלול', smell: 'לבנדר, פרחוני', effect: 'רך, עגול, מרגיע מאוד את המחשבות ומסייע בוויסות חרדה.', tags: ['calm'] },
+      { name: 'פינן', smell: 'אורן, יער', effect: 'צלול, מפקס ומעורר מחשבה. מומלץ לשימוש זהיר ביום.', tags: ['day'] },
+      { name: 'לימונן', smell: 'לימוני, הדרי', effect: 'פותח ומרים מצב רוח. עשוי להמריץ מדי במצבי עוררות יתר.', tags: ['day'] },
+      { name: 'הומולן', smell: 'אדמתי, עצי', effect: 'עמוק, יבש ומסייע באיזון כללי.', tags: ['ground'] }
+    ];
+
+    const $ = (selector, root = document) => root.querySelector(selector);
+    const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: id === 'firstAid' ? 'auto' : 'smooth', block: 'start' });
+      closeDrawer();
+      setActive(id);
+    }
+
+    function setActive(id) {
+      $$('.nav-btn, .toc-link').forEach(btn => {
+        const active = btn.dataset.target === id;
+        btn.classList.toggle('active', active);
+        if (active) {
+          btn.setAttribute('aria-current', 'page');
+        } else {
+          btn.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function buildToc(target) {
+      const container = document.getElementById(target);
+      tocItems.forEach(([id, label]) => {
+        const btn = document.getElementById('tocItemTemplate').content.firstElementChild.cloneNode(true);
+        btn.textContent = label;
+        btn.dataset.target = id;
+        btn.addEventListener('click', () => scrollToSection(id));
+        container.appendChild(btn);
+      });
+    }
+
+    function openDrawer() {
+      $('#tocBackdrop').classList.remove('hidden');
+      $('#tocDrawer').classList.remove('translate-x-full');
+    }
+
+    function closeDrawer() {
+      $('#tocBackdrop').classList.add('hidden');
+      $('#tocDrawer').classList.add('translate-x-full');
+    }
+
+    function renderTerpenes(filter = 'all') {
+      const grid = $('#terpeneGrid');
+      grid.innerHTML = '';
+      terpenes
+        .filter(t => filter === 'all' || t.tags.includes(filter))
+        .forEach(t => {
+          const card = document.createElement('article');
+          card.className = 'soft-panel rounded-xl p-4';
+          card.innerHTML = `
+            <div class="mb-3 border-b pb-3" style="border-color: var(--line);">
+              <p class="type-label">טרפן</p>
+              <h3 class="text-xl font-extrabold">${t.name}</h3>
+              <p class="mt-1 text-sm font-bold" style="color: var(--muted);">${t.smell}</p>
+            </div>
+            <p>${t.effect}</p>`;
+          grid.appendChild(card);
+        });
+    }
+
+    const journalKey = 'ptsd-cannabis-journal-v1';
+
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(journalKey)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(journalKey, JSON.stringify(logs));
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const list = $('#journalList');
+      $('#journalCount').textContent = `${logs.length} רשומות`;
+      if (!logs.length) {
+        list.innerHTML = '<div class="soft-panel rounded-xl p-4 text-center font-bold" style="color: var(--muted);">אין עדיין רשומות. הרשומה הראשונה תופיע כאן אחרי שמירה.</div>';
+        return;
+      }
+      list.innerHTML = '';
+      logs.forEach(log => {
+        const item = document.createElement('article');
+        item.className = 'soft-panel rounded-xl p-4';
+        item.innerHTML = `
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+            <div>
+              <p class="type-label">רשומת טיפול</p>
+              <h4 class="text-xl font-extrabold">${escapeHtml(log.strain)}</h4>
+              <p style="color: var(--muted);">${log.date} · ${log.time} · ${log.method}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="rounded-sm border px-3 py-1 text-sm font-extrabold" style="border-color: var(--heavy-line);">השפעה ${log.effect}/10</span>
+              <button class="delete-log focus-ring grid h-10 w-10 place-items-center rounded-lg border" style="border-color: var(--line);" aria-label="מחיקת רשומה" data-id="${log.id}">
+                <i data-lucide="trash-2" class="h-5 w-5"></i>
+              </button>
+            </div>
+          </div>
+          ${log.note ? `<p class="mt-3">${escapeHtml(log.note)}</p>` : ''}`;
+        list.appendChild(item);
+      });
+      lucide.createIcons();
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[char]);
+    }
+
+    let breathInterval = null;
+    let breathPhase = 'inhale';
+    let breathLeft = 4;
+
+    function setBreathPhase(phase) {
+      breathPhase = phase;
+      breathLeft = phase === 'inhale' ? 4 : 6;
+      const orb = $('#breathOrb');
+      orb.classList.toggle('inhale', phase === 'inhale');
+      orb.classList.toggle('exhale', phase === 'exhale');
+      orb.style.transitionDuration = `${breathLeft}s`;
+      $('#breathPhase').textContent = phase === 'inhale' ? 'שאיפה מהאף' : 'נשיפה איטית מהפה';
+      $('#breathTimer').textContent = breathLeft;
+    }
+
+    function startBreathing() {
+      setBreathPhase('inhale');
+      $('#breathToggle').textContent = 'עצירת תרגול';
+      breathInterval = setInterval(() => {
+        breathLeft -= 1;
+        if (breathLeft <= 0) {
+          setBreathPhase(breathPhase === 'inhale' ? 'exhale' : 'inhale');
+        } else {
+          $('#breathTimer').textContent = breathLeft;
+        }
+      }, 1000);
+    }
+
+    function stopBreathing() {
+      clearInterval(breathInterval);
+      breathInterval = null;
+      $('#breathToggle').textContent = 'התחלת תרגול';
+      $('#breathPhase').textContent = 'מוכנים להתחיל';
+      $('#breathTimer').textContent = '4';
+      $('#breathOrb').classList.remove('inhale');
+      $('#breathOrb').classList.add('exhale');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildToc('desktopToc');
+      buildToc('mobileToc');
+      renderTerpenes();
+      renderLogs();
+
+      const savedTheme = localStorage.getItem('ptsd-cannabis-theme');
+      if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+
+      $('#openToc').addEventListener('click', openDrawer);
+      $('#closeToc').addEventListener('click', closeDrawer);
+      $('#tocBackdrop').addEventListener('click', closeDrawer);
+
+      $$('.jump, .nav-btn').forEach(btn => btn.addEventListener('click', () => scrollToSection(btn.dataset.target)));
+      $('#panicButton').addEventListener('click', () => {
+        scrollToSection('firstAid');
+        const box = $('#firstAid');
+        box.animate([{ outlineColor: 'rgba(199,170,121,0)' }, { outlineColor: 'rgba(199,170,121,.7)' }, { outlineColor: 'rgba(199,170,121,0)' }], { duration: 800, easing: 'ease-out' });
+      });
+
+      $('#themeToggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('ptsd-cannabis-theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      $$('.accordion-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = btn.nextElementSibling;
+          const icon = $('.accordion-icon', btn);
+          const open = panel.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+          icon.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+        });
+      });
+
+      $$('.terpene-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          $$('.terpene-filter').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderTerpenes(btn.dataset.filter);
+        });
+      });
+
+      $('#effectScale').addEventListener('input', event => {
+        $('#effectValue').textContent = event.target.value;
+      });
+
+      const now = new Date();
+      $('#intakeTime').value = now.toTimeString().slice(0, 5);
+
+      $('#journalForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const logs = getLogs();
+        const entry = {
+          id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+          strain: $('#strainName').value.trim(),
+          time: $('#intakeTime').value,
+          method: $('#method').value,
+          effect: $('#effectScale').value,
+          note: $('#journalNote').value.trim(),
+          date: new Date().toLocaleDateString('he-IL')
+        };
+        logs.unshift(entry);
+        saveLogs(logs);
+        event.target.reset();
+        $('#effectScale').value = 5;
+        $('#effectValue').textContent = '5';
+        $('#intakeTime').value = new Date().toTimeString().slice(0, 5);
+        renderLogs();
+      });
+
+      $('#journalList').addEventListener('click', event => {
+        const btn = event.target.closest('.delete-log');
+        if (!btn) return;
+        saveLogs(getLogs().filter(log => log.id !== btn.dataset.id));
+        renderLogs();
+      });
+
+      $('#clearJournal').addEventListener('click', () => {
+        if (!getLogs().length) return;
+        if (confirm('למחוק את כל רשומות היומן מהמכשיר הזה?')) {
+          saveLogs([]);
+          renderLogs();
+        }
+      });
+
+      $('#breathToggle').addEventListener('click', () => {
+        breathInterval ? stopBreathing() : startBreathing();
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(visible.target.id);
+      }, { rootMargin: '-25% 0px -60% 0px', threshold: [0.1, 0.35, 0.6] });
+
+      $$('.chapter').forEach(section => observer.observe(section));
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

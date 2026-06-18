@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>חוברת מטופלים | קנאביס רפואי</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=David+Libre:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f0e4;
+      --paper-deep: #eadfce;
+      --ink: #171411;
+      --soft-ink: #574d43;
+      --olive: #6f7356;
+      --sage: #9ca58a;
+      --wood: #8a623d;
+      --ochre: #c18a3d;
+      --rust: #a64f2f;
+      --sea: #315e61;
+      --pencil: rgba(23, 20, 17, .18);
+      --line: rgba(23, 20, 17, .28);
+      --strong-line: rgba(23, 20, 17, .72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: #cfc5b4;
+      color: var(--ink);
+      font-family: "David Libre", David, serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      background:
+        linear-gradient(90deg, rgba(23,20,17,.04) 1px, transparent 1px),
+        linear-gradient(rgba(23,20,17,.025) 1px, transparent 1px),
+        #cfc5b4;
+      background-size: 32px 32px;
+    }
+
+    @page {
+      size: A5;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        background: white;
+        padding: 0;
+      }
+
+      .sheet {
+        margin: 0 !important;
+        box-shadow: none !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .book {
+      display: grid;
+      gap: 22px;
+      justify-content: center;
+    }
+
+    .sheet {
+      position: relative;
+      width: 148mm;
+      min-height: 210mm;
+      overflow: hidden;
+      padding: 16mm 14mm 14mm 16mm;
+      background:
+        radial-gradient(circle at 22% 12%, rgba(193, 138, 61, .12), transparent 22mm),
+        linear-gradient(90deg, rgba(23,20,17,.045) 1px, transparent 1px),
+        var(--paper);
+      background-size: auto, 9mm 9mm, auto;
+      box-shadow: 0 20px 55px rgba(40, 32, 22, .22);
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 8mm;
+      background:
+        repeating-linear-gradient(180deg, rgba(23,20,17,.56) 0 9mm, transparent 9mm 12mm),
+        rgba(111, 115, 86, .18);
+      opacity: .62;
+    }
+
+    .sheet::after {
+      content: "";
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(23,20,17,.08) .5px, transparent .7px),
+        linear-gradient(110deg, transparent 0 42%, rgba(255,255,255,.16) 48%, transparent 56%);
+      background-size: 7px 7px, 100% 100%;
+      mix-blend-mode: multiply;
+      opacity: .36;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Frank Ruhl Libre", "David Libre", David, serif;
+      line-height: 1.05;
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 3.8rem;
+      font-weight: 900;
+      max-width: 8ch;
+    }
+
+    h2 {
+      font-size: 2.15rem;
+      font-weight: 900;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      max-width: 52ch;
+    }
+
+    p + p {
+      margin-top: .65rem;
+    }
+
+    ul, ol {
+      margin: .5rem 0 0;
+      padding: 0 1.1rem 0 0;
+    }
+
+    li + li {
+      margin-top: .35rem;
+    }
+
+    strong {
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: inset 0 -0.35em rgba(193, 138, 61, .25);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      font-family: "Courier New", monospace;
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--soft-ink);
+      letter-spacing: .03em;
+      border: 1px solid var(--line);
+      padding: .08rem .42rem;
+      background: rgba(247, 240, 228, .72);
+      transform: rotate(-1deg);
+    }
+
+    .rule {
+      height: 2px;
+      margin: 1.05rem 0;
+      background: var(--strong-line);
+      position: relative;
+    }
+
+    .rule::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 18%;
+      top: -3px;
+      width: 24mm;
+      height: 7px;
+      background: var(--rust);
+      opacity: .82;
+      transform: rotate(-1.5deg);
+    }
+
+    .cover {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 18mm 15mm 15mm 17mm;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(49, 94, 97, .22), transparent 30mm),
+        radial-gradient(circle at 15% 82%, rgba(166, 79, 47, .16), transparent 28mm),
+        var(--paper);
+    }
+
+    .cover-mark {
+      position: absolute;
+      inset-inline-start: 18mm;
+      inset-block-start: 18mm;
+      width: 42mm;
+      height: 42mm;
+      border: 2px solid var(--strong-line);
+      border-radius: 48% 52% 56% 44%;
+      transform: rotate(-8deg);
+      opacity: .8;
+    }
+
+    .cover-mark::before,
+    .cover-mark::after {
+      content: "";
+      position: absolute;
+      inset: 8mm;
+      border: 1px solid var(--line);
+      border-radius: 56% 44% 46% 54%;
+      transform: rotate(17deg);
+    }
+
+    .cover-mark::after {
+      inset: 15mm;
+      background: var(--olive);
+      opacity: .35;
+    }
+
+    .cover-title {
+      align-self: end;
+      max-width: 95mm;
+    }
+
+    .subtitle {
+      margin-top: 1rem;
+      font-size: 1.35rem;
+      line-height: 1.35;
+      color: var(--soft-ink);
+      max-width: 34ch;
+    }
+
+    .byline {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-top: 2px solid var(--strong-line);
+      padding-top: .65rem;
+      font-family: "Courier New", monospace;
+      font-size: .78rem;
+      color: var(--soft-ink);
+    }
+
+    .chapter-head {
+      display: grid;
+      grid-template-columns: 16mm 1fr;
+      gap: 4mm;
+      align-items: start;
+      margin-bottom: 1rem;
+      padding-bottom: .9rem;
+      border-bottom: 2px solid var(--strong-line);
+    }
+
+    .chapter-no {
+      display: grid;
+      place-items: center;
+      width: 14mm;
+      height: 14mm;
+      border: 2px solid var(--strong-line);
+      border-radius: 50%;
+      font-family: "Courier New", monospace;
+      font-weight: 700;
+      transform: rotate(-7deg);
+      background: rgba(255, 250, 240, .45);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+    }
+
+    .stack {
+      display: grid;
+      gap: .8rem;
+    }
+
+    .note,
+    .simple,
+    .mistake,
+    .checklist,
+    .question-box {
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 240, .54);
+      padding: .78rem .85rem;
+      position: relative;
+    }
+
+    .note {
+      border-inline-start: 5px double var(--olive);
+    }
+
+    .simple {
+      border-inline-start: 5px solid var(--sea);
+    }
+
+    .mistake {
+      border-inline-start: 5px solid var(--rust);
+      transform: rotate(.25deg);
+    }
+
+    .checklist {
+      border-top: 4px solid var(--olive);
+    }
+
+    .question-box {
+      border-top: 4px solid var(--ochre);
+    }
+
+    .label {
+      display: block;
+      margin-bottom: .28rem;
+      font-family: "Courier New", monospace;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--soft-ink);
+    }
+
+    .side-note {
+      margin-top: .75rem;
+      padding: .65rem .8rem;
+      border: 1px dashed var(--line);
+      color: var(--soft-ink);
+      background: rgba(234, 223, 206, .48);
+      transform: rotate(-.35deg);
+    }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: .75rem;
+      font-size: .95rem;
+      line-height: 1.45;
+    }
+
+    .compare th,
+    .compare td {
+      border: 1px solid var(--line);
+      padding: .45rem .5rem;
+      vertical-align: top;
+    }
+
+    .compare th {
+      background: rgba(111, 115, 86, .18);
+      font-weight: 700;
+    }
+
+    .marker {
+      display: inline;
+      box-shadow: inset 0 -0.45em rgba(166, 79, 47, .2);
+    }
+
+    .sketch {
+      display: block;
+      width: 100%;
+      max-width: 58mm;
+      margin: .5rem auto 0;
+    }
+
+    .toc-list {
+      display: grid;
+      gap: .55rem;
+      margin-top: 1.5rem;
+    }
+
+    .toc-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      border-bottom: 1px dotted var(--line);
+      padding-bottom: .35rem;
+      font-size: 1.05rem;
+    }
+
+    .page-tag {
+      position: absolute;
+      inset-block-end: 8mm;
+      inset-inline-start: 13mm;
+      font-family: "Courier New", monospace;
+      font-size: .72rem;
+      color: var(--soft-ink);
+      z-index: 1;
+    }
+
+    .back-cover {
+      display: grid;
+      align-content: space-between;
+      background:
+        linear-gradient(160deg, rgba(111,115,86,.22), transparent 48%),
+        var(--paper);
+    }
+
+    .name-options {
+      display: grid;
+      gap: .45rem;
+      margin-top: 1rem;
+    }
+
+    .name-options span {
+      display: inline-block;
+      border: 1px solid var(--line);
+      padding: .35rem .55rem;
+      background: rgba(255,250,240,.42);
+    }
+  </style>
+</head>
+<body>
+  <main class="book">
+    <section class="sheet cover">
+      <div class="cover-mark" aria-hidden="true"></div>
+      <div class="content cover-title">
+        <span class="kicker">מדריך מטופלים / קנאביס רפואי</span>
+        <h1>חוברת מטופלים</h1>
+        <p class="subtitle">ידע רגוע, מעשי ולא מתנשא על צמח, גוף, מינון, טרפנים, בית מרקחת ורישיון.</p>
+        <div class="name-options">
+          <span>אפשרות שם: ספר הידע למטופל</span>
+          <span>אפשרות שם: מדריך שקט לקנאביס רפואי</span>
+          <span>אפשרות שם: קנאביס רפואי, בשפה של מטופלים</span>
+        </div>
+      </div>
+      <div class="content byline">
+        <span>מהשטח · בעברית · לשימוש אישי</span>
+        <span>גרסת A5</span>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">עמוד פתיחה</span>
+        <h2>ידע הוא כלי עבודה</h2>
+        <div class="rule"></div>
+        <p>קנאביס הוא צמח, כמו כל צמח אחר. כבר לפני אלפי שנים האדם התחיל לפתח איתו מערכת יחסים ולהשתמש בו למגוון רחב של מטרות: טקסטיל, בנייה, רפואה, פנאי ועוד.</p>
+        <p>במהלך המאה האחרונה מעמדו של הקנאביס השתנה בצורה דרמטית. מצמח שהיה חלק מתרבויות במשך אלפי שנים, הוא הפך במדינות רבות לסמל של עבריינות וסכנה. סביבו התפתח שיח שהתבסס לא פעם על פחד, סטיגמות ודעות קדומות.</p>
+        <p>המצב מורכב. יותר ויותר מטופלים מדווחים שהקנאביס עוזר להם להתמודד עם פוסט־טראומה, חרדה, סיוטי לילה, כאב והפרעות שינה. מצד שני, עדיין קיים חוסר ידע משמעותי אצל מטופלים, אנשי מקצוע ולעיתים גם בתוך התעשייה עצמה.</p>
+        <div class="note">
+          <span class="label">חשוב לדעת</span>
+          <p>חוברת זו אינה ייעוץ רפואי ואינה מחליפה רופא. היא נועדה לעזור לשאול שאלות טובות יותר, לתעד השפעות, ולהתנהל בזהירות ובכבוד לגוף.</p>
+        </div>
+      </div>
+      <span class="page-tag">02 / הקדמה</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">תוכן עניינים</span>
+        <h2>איך לקרוא את החוברת</h2>
+        <div class="toc-list">
+          <div class="toc-row"><span>הקדמה: ידע הוא כלי עבודה</span><span>02</span></div>
+          <div class="toc-row"><span>מה זה בכלל קנאביס?</span><span>04</span></div>
+          <div class="toc-row"><span>המערכת האנדוקנבינואידית</span><span>05</span></div>
+          <div class="toc-row"><span>קנבינואידים וטרפנים</span><span>06</span></div>
+          <div class="toc-row"><span>דרכי צריכה והשפעתן</span><span>08</span></div>
+          <div class="toc-row"><span>ביורוקרטיה, רישיון ובית מרקחת</span><span>10</span></div>
+          <div class="toc-row"><span>עזרה ראשונה כשיש יותר מדי</span><span>12</span></div>
+          <div class="toc-row"><span>CHS ותמרורי אזהרה</span><span>14</span></div>
+        </div>
+        <div class="question-box" style="margin-top: 1.5rem;">
+          <span class="label">שאלות שכדאי לשאול לאורך הקריאה</span>
+          <ul>
+            <li>מה אני מנסה לווסת כרגע: שינה, כאב, חרדה, עוררות או תיאבון?</li>
+            <li>מה בגוף שלי מגיב טוב, ומה מציף?</li>
+            <li>איזה מידע אני צריך לקחת לרופא או לרוקח?</li>
+          </ul>
+        </div>
+      </div>
+      <span class="page-tag">03 / מפה</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">1</div>
+          <div>
+            <span class="kicker">פרק רגיל</span>
+            <h2>מה זה בכלל קנאביס?</h2>
+          </div>
+        </div>
+        <p>לפני שקנאביס הוא “תרופה”, “סם”, “רפואי”, “אינדיקה” או “סאטיבה”, הוא קודם כל צמח.</p>
+        <p>קנאביס הוא לא חומר אחד. כשאומרים קנאביס, אנשים חושבים מיד על THC, אבל THC הוא רק חלק אחד מתוך השלם. בצמח יש מאות רכיבים, והחשובים שבהם לטיפול נקראים קנבינואידים וטרפנים.</p>
+        <p>הטיפול בקנאביס הוא אישי לחלוטין. יש מה שמתאים לך כרגע, במצב הנוכחי שלך, בגוף שלך וביום שלך. מטופלים שונים יכולים לקבל “קנאביס רפואי” אך להזדקק למוצרים, דרכי צריכה ומינונים שונים לחלוטין.</p>
+        <div class="simple">
+          <span class="label">בשפה פשוטה</span>
+          <p>לא מחפשים “הזן הכי חזק”. מחפשים את המוצר שמחזיר את הגוף לכיוון הנכון בלי להציף.</p>
+        </div>
+        <svg class="sketch" viewBox="0 0 220 110" fill="none" aria-label="איור קווי של צמח מופשט ומחברת">
+          <path d="M31 86c25-26 50-38 78-35 28 2 52 18 82 4" stroke="#171411" stroke-width="3" stroke-linecap="round"/>
+          <path d="M88 80c-2-31 9-50 34-68M92 53c-20-4-31-14-37-30M119 36c20-8 35-8 50 0" stroke="#6f7356" stroke-width="3" stroke-linecap="round"/>
+          <rect x="24" y="70" width="72" height="24" rx="2" stroke="#171411" stroke-width="2"/>
+          <path d="M35 78h42M35 86h26" stroke="#a64f2f" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="page-tag">04 / צמח</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">2</div>
+          <div>
+            <span class="kicker">מדע פשוט</span>
+            <h2>המערכת האנדוקנבינואידית</h2>
+          </div>
+        </div>
+        <p>הקנאביס לא משפיע על הגוף במקרה. בגוף קיימת מערכת טבעית שיודעת לתקשר עם חומרים שנמצאים בצמח: המערכת האנדוקנבינואידית.</p>
+        <p>תפקידה המרכזי הוא לשמור על איזון פנימי. היא מעורבת בוויסות כאב, שינה, תיאבון, מצב רוח, זיכרון, דלקתיות והתגובה של הגוף לסטרס.</p>
+        <div class="grid-2">
+          <div class="simple">
+            <span class="label">CB1</span>
+            <p>נמצאים בעיקר במוח ובמערכת העצבים. קשורים לפחד, זיכרון, שינה, כאב והשפעה פסיכואקטיבית.</p>
+          </div>
+          <div class="simple">
+            <span class="label">CB2</span>
+            <p>נמצאים בעיקר במערכת החיסון וברקמות הגוף. קשורים לדלקת, כאב פיזי ותגובה חיסונית.</p>
+          </div>
+        </div>
+        <div class="side-note">
+          <span class="label">הדימוי</span>
+          <p>זו לא מערכת של כיבוי והדלקה. יותר כמו כיוון עדין של ווליום: הגוף מנסה לחזור לאמצע.</p>
+        </div>
+      </div>
+      <span class="page-tag">05 / גוף</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">3</div>
+          <div>
+            <span class="kicker">חומרים פעילים</span>
+            <h2>קנבינואידים וטרפנים</h2>
+          </div>
+        </div>
+        <p><strong>THC</strong> הוא הרכיב האחראי על ההשפעה הפסיכואקטיבית. יש לו תפקיד רפואי חשוב בהפחתת כאב, מניעת סיוטי לילה, הרגעת מתח ועידוד שינה ותיאבון. במינון גבוה מדי הוא עלול להציף, להלחיץ או להגביר חרדה.</p>
+        <p><strong>CBD</strong> אינו פסיכואקטיבי. הוא יכול לתפקד כמו בלם זעזועים: מסייע בהרגעה, נוגד דלקת ומאזן חלק מהשפעות ה־THC.</p>
+        <div class="mistake">
+          <span class="label">טעות נפוצה</span>
+          <p>אחוז THC גבוה יותר לא אומר שהמוצר טוב יותר או רפואי יותר. לפעמים מוצר מתון או מאוזן הוא דווקא המדויק יותר.</p>
+        </div>
+        <p>טרפנים נותנים לצמח את הריח והכיוון החווייתי: אדמתי, לימוני, אורני, פרחוני. הם אינם רק ריח; בשילוב עם קנבינואידים הם משפיעים על אופי החוויה.</p>
+      </div>
+      <span class="page-tag">06 / רכיבים</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">עמוד השוואה</span>
+        <h2>מדריך טרפנים קצר</h2>
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>טרפן</th>
+              <th>ריח</th>
+              <th>כיוון טיפולי כללי</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>מירסן</td><td>אדמתי, עשבוני</td><td>כבד, מרפה, מתאים ללילה ושינה.</td></tr>
+            <tr><td>קריופילן</td><td>פלפל שחור</td><td>מקרקע, יציב, טוב למצבי הצפה ומתח גופני.</td></tr>
+            <tr><td>לינלול</td><td>לבנדר</td><td>רך, מרגיע מחשבות, מסייע בוויסות חרדה.</td></tr>
+            <tr><td>פינן</td><td>אורן</td><td>צלול ומפקס. מתאים לשימוש זהיר ביום.</td></tr>
+            <tr><td>לימונן</td><td>הדרי</td><td>מרים מצב רוח, עלול להמריץ מדי בעוררות יתר.</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <span class="label">למטופל חדש</span>
+          <p>אל תבחרו רק לפי “אינדיקה” או “סאטיבה”. רוב הזנים הם הכלאות. חפשו פרופיל חומרים ותגובה אישית.</p>
+        </div>
+      </div>
+      <span class="page-tag">07 / טרפנים</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">4</div>
+          <div>
+            <span class="kicker">פרקטיקה</span>
+            <h2>דרכי צריכה והשפעתן</h2>
+          </div>
+        </div>
+        <p>אותו זן קנאביס ישפיע אחרת לגמרי בהתאם לדרך שבה הוא נכנס אל הגוף. דרך הצריכה קובעת כמה מהר ההשפעה מגיעה, כמה זמן היא נשארת וכמה עומס נוצר על המערכת.</p>
+        <div class="stack">
+          <div class="simple">
+            <span class="label">שאיפה: תוך דקות</span>
+            <p>עישון ואידוי משפיעים מהר. אידוי שומר יותר על טרפנים ועדין יותר לריאות, אך דורש תחזוקה וניקוי.</p>
+          </div>
+          <div class="simple">
+            <span class="label">שמן תת־לשוני: 15–90 דקות</span>
+            <p>מתאים כשכבת בסיס יציבה. מחזיקים מתחת ללשון כדקה לפני בליעה.</p>
+          </div>
+          <div class="mistake">
+            <span class="label">פער ראש־גוף</span>
+            <p>באכילים ההשפעה מאחרת. לא מוסיפים מנה רק כי “עוד לא מרגישים”.</p>
+          </div>
+        </div>
+      </div>
+      <span class="page-tag">08 / צריכה</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">עמוד טיפים</span>
+        <h2>טבק, יום ולילה, ותיעוד</h2>
+        <div class="note">
+          <span class="label">חשוב לדעת</span>
+          <p>ניקוטין הוא חומר ממריץ וממכר. ערבוב טבק משנה את האפקט המרגיע של הקנאביס, עלול להגביר דופק וחרדה, ויוצר תלות מוגברת בג׳וינט.</p>
+        </div>
+        <div class="grid-2" style="margin-top: .85rem;">
+          <div class="question-box">
+            <span class="label">שאלות לרוקח</span>
+            <ul>
+              <li>מה פרופיל הטרפנים?</li>
+              <li>לאיזה זמן ביום זה מתאים?</li>
+              <li>האם המוצר הוקרן או רוסס?</li>
+            </ul>
+          </div>
+          <div class="checklist">
+            <span class="label">מעקב אישי</span>
+            <ul>
+              <li>שם הזן</li>
+              <li>שעה ודרך צריכה</li>
+              <li>השפעה 1–10</li>
+              <li>שינה, חרדה, כאב, דופק</li>
+            </ul>
+          </div>
+        </div>
+        <p class="side-note">החוברת משאירה מקום לסימון. מומלץ להדפיס, לקפל פינה, לכתוב הערות, ולחזור אליה אחרי שבוע טיפול.</p>
+      </div>
+      <span class="page-tag">09 / דפוסים</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">5</div>
+          <div>
+            <span class="kicker">רישיון ובית מרקחת</span>
+            <h2>איך עושים את זה בפועל?</h2>
+          </div>
+        </div>
+        <div class="checklist">
+          <span class="label">צ׳ק ליסט ביורוקרטי</span>
+          <ul>
+            <li>התחילו חידוש רישיון חודשיים־שלושה מראש.</li>
+            <li>בדקו מתי ניתן למשוך את המרשם הבא.</li>
+            <li>שינוי כמות חודשית או קטגוריית THC דורש אישור רופא.</li>
+            <li>רכזו קבלות וחשבוניות, במיוחד מול אגף השיקום.</li>
+          </ul>
+        </div>
+        <p>המוצרים מחולקים לפי קטגוריות קבועות של משרד הבריאות, למשל T10/C10 או T20/C4. לרוב מתחילים בקטגוריות מתונות או מאוזנות.</p>
+        <p>לאחר פתיחת שקית תפרחת, מומלץ להעביר לצנצנת זכוכית אטומה ולשמור את מדבקת המקור הרפואית על גבי הצנצנת.</p>
+      </div>
+      <span class="page-tag">10 / בית מרקחת</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">דף עבודה</span>
+        <h2>לפני קנייה בבית מרקחת</h2>
+        <div class="question-box">
+          <span class="label">שאלות שכדאי לשאול</span>
+          <ol>
+            <li>האם המוצר מתאים ליום, לילה או לשניהם?</li>
+            <li>מה אחוזי THC/CBD ומה המשמעות עבורי?</li>
+            <li>מה הטרפנים המרכזיים?</li>
+            <li>כמה מהר צפויה להגיע ההשפעה בדרך הצריכה שלי?</li>
+            <li>מה כדאי לעשות אם המוצר מציף או לא מתאים?</li>
+          </ol>
+        </div>
+        <div class="simple" style="margin-top: 1rem;">
+          <span class="label">בשפה פשוטה</span>
+          <p>בית מרקחת הוא לא רק מקום קנייה. זו נקודת החלטה טיפולית. ככל שמגיעים עם שאלות טובות יותר, כך קל יותר לבחור מוצר מתאים.</p>
+        </div>
+      </div>
+      <span class="page-tag">11 / שאלות</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">6</div>
+          <div>
+            <span class="kicker">עזרה ראשונה</span>
+            <h2>כשיש “יותר מדי”</h2>
+          </div>
+        </div>
+        <p>לפעמים קורות טעויות: שאיפה עמוקה מדי, מנה של שמן בלי להמתין מספיק, או מוצר חזק מדי. כשהמערכת מקבלת כמות גבוהה מדי של THC, יכולה להתרחש הצפה.</p>
+        <div class="note">
+          <span class="label">קודם כל</span>
+          <p><span class="marker">זה עובר.</span> קנאביס אינו יכול לגרום למנת יתר מסכנת חיים, אך החוויה יכולה להיות מפחידה. הגוף מעבד את החומר, והתחושה תרד.</p>
+        </div>
+        <div class="checklist" style="margin-top: .85rem;">
+          <span class="label">קרקוע והרגעה</span>
+          <ul>
+            <li>עברו למקום שקט וחשוך יותר.</li>
+            <li>שאיפה 4 שניות, נשיפה 6 שניות.</li>
+            <li>הריחו פלפל שחור כתוש בעדינות, בלי להסניף.</li>
+            <li>שתו מים לאט או קחו משהו מתוק.</li>
+          </ul>
+        </div>
+      </div>
+      <span class="page-tag">12 / הצפה</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">תרשים פשוט</span>
+        <h2>נשימה מוארכת</h2>
+        <svg class="sketch" viewBox="0 0 240 150" fill="none" aria-label="תרשים נשימה">
+          <circle cx="120" cy="74" r="48" stroke="#171411" stroke-width="3"/>
+          <circle cx="120" cy="74" r="28" stroke="#6f7356" stroke-width="3" stroke-dasharray="4 6"/>
+          <path d="M40 74c20-38 47-57 80-57s60 19 80 57c-20 38-47 57-80 57S60 112 40 74Z" stroke="#a64f2f" stroke-width="2"/>
+          <path d="M90 31h60M84 119h72" stroke="#171411" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div class="grid-2" style="margin-top: 1.1rem;">
+          <div class="simple">
+            <span class="label">שאיפה</span>
+            <h3>4 שניות</h3>
+            <p>דרך האף. לא בכוח. רק להכניס אוויר לאט.</p>
+          </div>
+          <div class="simple">
+            <span class="label">נשיפה</span>
+            <h3>6 שניות</h3>
+            <p>דרך הפה. הנשיפה הארוכה מאותתת לגוף להוריד הילוך.</p>
+          </div>
+        </div>
+        <p class="side-note">העמוד הזה צריך להיות זמין גם בנפרד: צילום מסך, מדבקה, או כרטיס קטן בארנק.</p>
+      </div>
+      <span class="page-tag">13 / נשימה</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <div class="chapter-head">
+          <div class="chapter-no">7</div>
+          <div>
+            <span class="kicker">תמרור אזהרה</span>
+            <h2>תסמונת CHS</h2>
+          </div>
+        </div>
+        <p>קנאביס ידוע כאמצעי להרגעת בחילות ועידוד תיאבון עבור רוב המטופלים. עם זאת, קיימת תופעה נדירה אך חשובה בשם CHS: תסמונת כאבי בטן והקאות מקנאביס.</p>
+        <p>התופעה מתפתחת לרוב אצל אנשים המשתמשים בכמויות גבוהות מאוד ולאורך זמן ממושך. המערכת מגיעה למצב של רוויה או שיבוש, והצמח מתחיל לעשות את הפעולה ההפוכה: בחילות קשות, הקאות חוזרות וכאבי בטן.</p>
+        <div class="mistake">
+          <span class="label">תמרור עצירה</span>
+          <p>אם יש בחילות והקאות חריגות שלא היו בעבר, אל תנסו לטפל בהן באמצעות עוד קנאביס. עצרו ופנו לרופא.</p>
+        </div>
+      </div>
+      <span class="page-tag">14 / CHS</span>
+    </section>
+
+    <section class="sheet">
+      <div class="content">
+        <span class="kicker">סיכום קצר</span>
+        <h2>שלושה דברים לזכור</h2>
+        <div class="rule"></div>
+        <div class="stack">
+          <div class="note">
+            <span class="label">1</span>
+            <p><strong>התחילו לאט ובמינון נמוך.</strong> תמיד קל להוסיף, אי אפשר לקחת חזרה.</p>
+          </div>
+          <div class="note">
+            <span class="label">2</span>
+            <p><strong>הפרידו יום ולילה.</strong> מוצר שמתאים לשינה לא בהכרח מתאים לתפקוד ביום.</p>
+          </div>
+          <div class="note">
+            <span class="label">3</span>
+            <p><strong>הקשיבו לגוף ותעדו.</strong> קנאביס יכול להיות כלי עבודה, אבל הוא דורש מודעות ושימוש מבוקר.</p>
+          </div>
+        </div>
+      </div>
+      <span class="page-tag">15 / סיכום</span>
+    </section>
+
+    <section class="sheet back-cover">
+      <div class="content">
+        <span class="kicker">שער אחורי</span>
+        <h2>לא צריך להבין הכל ביום אחד.</h2>
+        <p class="subtitle">מספיק להתחיל לשים לב: מה עוזר, מה מציף, מה מרגיע, ומה כדאי לשאול בפעם הבאה.</p>
+      </div>
+      <div class="content">
+        <div class="rule"></div>
+        <p>החוברת בנויה להמשך עבודה: אפשר להוסיף דפי מעקב, דף נחיתה, כרטיס עזרה ראשונה, גרסה לרופא או רוקח, וגרסה דיגיטלית אינטראקטיבית.</p>
+        <p class="side-note">אמינות. חום. ידע מהשטח. בלי הפחדות ובלי הבטחות מוגזמות.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
